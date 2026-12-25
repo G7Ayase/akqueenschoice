@@ -116,7 +116,7 @@ const SHOP = {
   location: "",   // e.g. "Area, City"
   mapLink: "https://maps.app.goo.gl/SFZ1dE6BDgWhdY5h7",
   instagram: "https://www.instagram.com/akqueenschoice_official/",
-  sheet: "https://docs.google.com/spreadsheets/d/168XHgIz1hpiFugNCKceFU_qI21IeRfU6HoGMt2f4HJo/gviz/tq?headers=1"
+  sheet: "https://docs.google.com/spreadsheets/d/17m4EwmXr2svifQeZgcVEn8KcmytW2QpbopbHaWopDPs"
 };
 const CATEGORIES = ["Short Chains","Long Chains","Bangles","Bracelet","Rings","Haram Set","Necklace Set","Earrings","Vintage Set","Antique Models"];
 
@@ -236,8 +236,8 @@ $("order").addEventListener("submit", e => {
 const link = (url, label) => `<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">${label}</a>`;
 const chat = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.5-4.5A8 8 0 1 1 8.5 18.500z"/></svg>', cam = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg>';
 $("contact").innerHTML =
-  (SHOP.whatsapp ? link("https://wa.me/" + SHOP.whatsapp.replace(/\D/g, ""), chat + "WhatsApp") : `<span class="btn">${chat}WhatsApp number not added yet</span>`)
-  + link(SHOP.instagram, cam + "Instagram") + link(SHOP.mapLink, "Get directions");
+  (SHOP.whatsapp ? link("https://wa.me/" + SHOP.whatsapp.replace(/\D/g, ""), chat + "WhatsApp") : `<span class="btn">${chat}WhatsApp</span>`)
+  + link(SHOP.instagram, cam + "Instagram") + link(SHOP.mapLink, "Get Directions");
 $("place").textContent = SHOP.location;
 
 /* Live data from Google Sheets */
