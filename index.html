@@ -6,52 +6,54 @@
 <title>AK Queen Choice | Jewellery</title>
 <link rel="icon" href="aklogo.jpeg">
 <style>
-:root{--bg:#000;--card:#110a0d;--gold:#E8BC55;--pink:#F0679E;--text:#FCEFD9;--mute:#C3AFA0;--line:#5a4420}
+:root{--bg:#FFE3EC;--card:#FFF6F9;--gold:#855A00;--pink:#B3155A;--text:#3A1426;--mute:#75475A;--line:#E9A9C0}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:var(--bg);color:var(--text);overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}
+.marquee{overflow:hidden;background:#5a0f30;color:#F8DC93;font:600 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:calc(10px + env(safe-area-inset-top)) 0 10px;border-bottom:1px solid #C99532}
+.track{display:flex;width:max-content;white-space:nowrap;animation:scroll 30s linear infinite}
+.track span{margin-right:48px}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
 header,footer{text-align:center;padding:18px 12px}
-header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;text-align:left;background:#000;border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) max(14px,calc((100% - 1176px)/2)) 10px}
-header img{width:68px;height:68px;border-radius:50%;object-fit:cover}
-h1{font-size:clamp(20px,5.5vw,30px);font-weight:normal;color:var(--gold)}
+header{position:sticky;top:0;z-index:5;align-items:center;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(14px,calc((100% - 1176px)/2))}
 header p{font-size:13px;color:var(--mute)}
 a{color:var(--pink)}
-main{max-width:1200px;margin:auto;padding:14px 12px 90px}
+main{max-width:1200px;margin:auto;padding:14px 12px 36px}
 #tabs,#contact{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-button,.btn{font:bold 14px Georgia,serif;cursor:pointer;border:1px solid var(--gold);border-radius:30px;padding:10px 14px;background:transparent;color:var(--gold);text-decoration:none}
+button,.btn{font:bold 14px Georgia,serif;cursor:pointer;border:1px solid var(--gold);border-radius:8px;padding:10px 14px;background:transparent;color:var(--gold);text-decoration:none}
 button.gold,#tabs [aria-pressed=true]{background:linear-gradient(120deg,#F6D77F,#C99532);color:#1a0d02}
-button:disabled{opacity:.4;cursor:default}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.gold:disabled{background:#c9bcc1;border-color:#a8979e;color:#3a2a30;opacity:1}
 button:focus-visible,a:focus-visible,input:focus,textarea:focus{outline:3px solid var(--pink)}
 #status{text-align:center;color:var(--mute);margin-top:12px}
 #products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
 @media(min-width:601px){#products{grid-template-columns:repeat(auto-fit,minmax(230px,270px));justify-content:center;gap:18px}}
-.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:center;overflow-wrap:anywhere}
-.card img,.ph{width:100%;aspect-ratio:1;object-fit:contain;display:flex;align-items:center;justify-content:center;background:#1d1216;color:var(--gold)}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;text-align:center;overflow-wrap:anywhere}
+.pic{position:relative;overflow:hidden}
+.card img,.ph{width:100%;aspect-ratio:1;object-fit:contain;display:flex;align-items:center;justify-content:center;background:#FBD3E0;color:var(--gold)}
+.sold .pic img,.sold .ph{filter:grayscale(1);opacity:.5}
+.stamp{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-12deg);background:#a3113f;color:#fff;font-weight:bold;padding:6px 14px;border-radius:6px;white-space:nowrap;z-index:1}
 .body{display:flex;flex-direction:column;flex:1;gap:7px;padding:10px}
 h3{font-size:16px;color:var(--gold)}
 .small{font-size:12px;line-height:1.5;color:var(--mute)}
 .badge{font-size:12px;color:var(--pink);font-weight:bold}
 .price{margin-top:auto;font-size:19px;font-weight:bold}
 s{font-size:13px;color:var(--mute);margin-left:7px}
-#cartBtn{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));box-shadow:0 4px 18px #000}
 dialog{margin:auto;width:min(430px,94vw);max-height:90vh;overflow:auto;padding:14px;background:var(--card);color:var(--text);border:1px solid var(--gold);border-radius:16px}
-dialog::backdrop{background:rgba(0,0,0,.8)}
+dialog::backdrop{background:rgba(58,20,38,.6)}
 dialog .card{border:0}dialog .view{display:none}
 .row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
 .row span{flex:1;font-size:14px;overflow-wrap:anywhere}
 .row button{padding:4px 11px}
-input,textarea{width:100%;margin-top:8px;padding:11px;font:16px Georgia,serif;background:#000;color:var(--text);border:1px solid var(--line);border-radius:8px}
+input,textarea{width:100%;margin-top:8px;padding:11px;font:16px Georgia,serif;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:8px}
 .wide{width:100%;margin-top:10px}
-footer{border-top:1px solid var(--line);padding-bottom:80px;line-height:2}
-#tabs{flex-wrap:nowrap;justify-content:safe center;overflow-x:auto;padding:4px}
+footer{width:100%;border-top:1px solid var(--line);line-height:2;padding:28px 16px calc(16px + env(safe-area-inset-bottom));background:var(--card)}
 #tabs button{flex:none;font-weight:normal;border-color:var(--line)}
-button,.btn{border-radius:8px}
-.card{border-radius:10px}
-#cat{width:min(340px,100%);padding:12px;font:16px Georgia,serif;background:#000;color:var(--gold);border:1px solid var(--gold);border-radius:8px;cursor:pointer}
 header{display:grid;grid-template-columns:84px 1fr 84px;gap:8px;text-align:center}
-header img{width:64px;height:64px}
-h1{font-size:clamp(18px,5.5vw,34px)}
-#cartBtn{position:static;justify-self:end;padding:9px 10px;box-shadow:none}
-#tabs{grid-column:1/-1;overflow:visible;justify-content:center}
+header img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+h1{font-size:clamp(18px,5.5vw,34px);font-weight:normal;color:var(--gold)}
+#cartBtn{justify-self:end;padding:9px 10px}
+#tabs{grid-column:1/-1}
 .wrap{position:relative}i{font-style:normal;display:inline-block;transition:transform .3s}
 [aria-expanded=true] i{transform:rotate(180deg)}
 #menu{position:absolute;top:calc(100% + 8px);left:50%;width:220px;max-height:55vh;overflow:auto;display:flex;flex-direction:column;gap:4px;padding:8px;background:var(--card);border:1px solid var(--gold);border-radius:10px;opacity:0;visibility:hidden;transform:translate(-50%,-10px);transition:.25s}
@@ -59,12 +61,11 @@ h1{font-size:clamp(18px,5.5vw,34px)}
 #menu button{border-color:transparent;text-align:left}
 h2{font-weight:normal;color:var(--gold);text-align:center;font-size:22px}
 h2 button{margin-left:10px}
-main{padding-bottom:36px}
 button,.btn{transition:transform .2s,box-shadow .2s,opacity .25s,visibility .25s}
-button:not(:disabled):hover,.btn:hover{transform:translateY(-2px);box-shadow:0 5px 16px rgba(232,188,85,.3)}
+button:not(:disabled):hover,.btn:hover{transform:translateY(-2px);box-shadow:0 5px 16px rgba(179,21,90,.22)}
 button:not(:disabled):active{transform:scale(.95)}
 .card{transition:transform .3s,box-shadow .3s,border-color .3s}
-#products .card:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 12px 28px rgba(232,188,85,.22)}
+#products .card:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 12px 28px rgba(179,21,90,.18)}
 .card img{transition:transform .5s}.card:hover img{transform:scale(1.05)}
 #products.anim .card{animation:up .5s backwards}
 dialog[open]{animation:up .35s}
@@ -72,16 +73,21 @@ dialog[open]{animation:up .35s}
 #cartBtn.bump{animation:bump .5s}
 @keyframes up{from{opacity:0;transform:translateY(24px)}}
 @keyframes bump{40%{transform:scale(1.22)}}
-footer{width:100%;padding:28px 16px calc(16px + env(safe-area-inset-bottom));background:var(--card)}
 .foot{max-width:1100px;margin:auto}
 #contact{flex-direction:column;align-items:center;margin-top:12px}
 #contact .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:min(280px,100%)}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .copy{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.marquee{overflow-x:auto}}
 </style>
 </head>
 <body>
+<div class="marquee"><div class="track" id="track">
+<span>👑 ✨ Welcome to <strong>AK Queen's Choice</strong> – Anti-Tarnish Guaranteed 1 Gram Jewelry &amp; Premium Hijab Essentials! ✨</span>
+<span>🚚 Free Express Shipping on Orders Above ₹499</span>
+<!-- <span>🛡️ 6-Month Anti-Tarnish Warranty Guaranteed</span> -->
+<!-- <span>💵 Cash on Delivery (COD) Available Pan-India</span> -->
+</div></div>
 <header><img src="aklogo.jpeg" alt="AK Queen Choice logo"><h1>AK Queen Choice</h1><button id="cartBtn" class="gold" type="button">Cart (0)</button><nav id="tabs" aria-label="Shop"></nav></header>
 <main>
 <h2 id="title"></h2>
@@ -121,6 +127,7 @@ const SHOP = {
 const CATEGORIES = ["Short Chains","Long Chains","Bangles","Bracelet","Rings","Haram Set","Necklace Set","Earrings","Vintage Set","Antique Models"];
 
 const $ = id => document.getElementById(id);
+$("track").innerHTML += $("track").innerHTML;
 const key = t => String(t || "").trim().toLowerCase();
 const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 const num = v => { const c = String(v || "").replace(/[₹,\s]/g, ""); return c === "" ? NaN : Number(c); };
@@ -131,7 +138,8 @@ try { cart = JSON.parse(localStorage.getItem("akCart")) || {}; } catch (e) {}
 const find = n => products.find(p => p["product name"] === n);
 function price(p) { const o = num(p["offer price (inr)"]); return o > 0 ? o : num(p["original price (inr)"]) || 0; }
 function stock(p) {
-  const q = p["quantity / stock"];
+  const col = Object.keys(p).find(h => /qty|quantity|stock/.test(h));
+  const q = col ? p[col] : "";
   if (/sold|out of stock/i.test(q)) return 0;
   const n = Math.floor(num(q));
   return isNaN(n) ? 99 : Math.max(n, 0);
@@ -145,8 +153,8 @@ const inTab = (p, t) => t === "All" || (t === "Offers" ? isOffer(p) : key(p.cate
 function card(p) {
   const name = p["product name"], now = price(p), was = num(p["original price (inr)"]), left = stock(p);
   const img = (p["image url"] || "").replace(/^https:\/\/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+).*$/, "https://drive.google.com/thumbnail?id=$1&sz=w600");
-  return `<article class="card">
-  ${/^https:\/\//i.test(img) ? `<img src="${esc(img)}" alt="${esc(name)}" loading="lazy">` : '<div class="ph">AK</div>'}
+  return `<article class="card${left ? "" : " sold"}">
+  <div class="pic">${/^https:\/\//i.test(img) ? `<img src="${esc(img)}" alt="${esc(name)}" loading="lazy">` : '<div class="ph">AK</div>'}${left ? "" : '<span class="stamp">SOLD OUT</span>'}</div>
   <div class="body">
   ${isOffer(p) ? `<p class="badge">${esc(p["offer label"] || "Special Offer")}</p>` : ""}
   <h3>${esc(name)}</h3>
@@ -154,7 +162,7 @@ function card(p) {
   <p class="small">${esc(p["benefits / description"])}</p>
   <div class="price">${now > 0 ? rupees(now) + (was > now ? `<s>${rupees(was)}</s>` : "") : "Price on request"}</div>
   <p class="small">${left === 0 ? "Sold Out" : left < 10 ? "Only " + left + " left" : "In stock"}</p>
-  <button type="button" class="gold add" data-name="${esc(name)}" ${left ? "" : "disabled"}>Add to cart</button>
+  <button type="button" class="gold add" data-name="${esc(name)}" ${left ? "" : "disabled"}>${left ? "Add to cart" : "Sold Out"}</button>
   <button type="button" class="view" data-name="${esc(name)}">Quick view</button>
   </div></article>`;
 }
